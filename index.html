@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f8ff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .payment-methods {
+            padding: 25px;
+        }
+        
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: #f9fafc;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .payment-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .payment-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .dana { background-color: #1087e2; }
+        .gopay { background-color: #00aae5; }
+        .ovo { background-color: #4c2b87; }
+        
+        .payment-details h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .payment-details p {
+            font-size: 14px;
+            color: #666;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        
+        .payment-actions button {
+            background-color: #4e54c8;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .payment-actions button:hover {
+            background-color: #3f44ae;
+        }
+        
+        .instructions {
+            background-color: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #4e54c8;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .payment-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .payment-info {
+                flex-direction: column;
+                margin-bottom: 15px;
+            }
+            
+            .payment-logo {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+          <h1>𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫 : 𝐀𝐳𝐳𝐳𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥𝐥</h1>
+            <p>Pembayaran cepat aman dan nyaman saat tranksansi anda</p>
+            <p>Pilih metode pembayaran yang Anda inginkan</p>
+            <p>Lihat nomor di bawah</p>
+        </div>
+        
+        <div class="payment-methods">
+            <div class="payment-item">
+                <div class="payment-info">
+                    <div class="payment-logo dana">D</div>
+                    <div class="payment-details">
+                        <h3>DANA</h3>
+                        <p>087722656359</p>
+                    </div>
+                </div>
+                <div class="payment-actions">
+                    <button onclick="openDana()">
+                        Transfer
+                    </button>
+                </div>
+            </div>
+            
+            <div class="payment-item">
+                <div class="payment-info">
+                    <div class="payment-logo gopay">G</div>
+                    <div class="payment-details">
+                        <h3>GoPay</h3>
+                        <p>085922052365</p>
+                    </div>
+                </div>
+                <div class="payment-actions">
+                    <button onclick="openGopay()">
+                        Transfer
+                    </button>
+                </div>
+            </div>
+            
+            <div class="payment-item">
+                <div class="payment-info">
+                    <div class="payment-logo ovo">O</div>
+                    <div class="payment-details">
+                        <h3>OVO</h3>
+                        <p>085922052365</p>
+                    </div>
+                </div>
+                <div class="payment-actions">
+                    <button onclick="openOvo()">
+                        Transfer
+                    </button>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>Cara Pembayaran:</h3>
+                <ol>
+                    <li>Salin nomor pembayaran yang diinginkan</li>
+                    <li>Klik tombol "Buka Aplikasi" untuk membuka aplikasi pembayaran</li>
+                    <li>Tempel nomor tujuan dan lakukan transfer</li>
+                    <li>Simpan bukti transfer Anda,lalu kirim ke azzoffc</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2025 All payment azzoffc. Pastikan aplikasi sudah terinstall di perangkat Anda.</p>
+        </div>
+    </div>
+
+    <script>
+        function openDana() {
+            // Skema deep link untuk aplikasi DANA
+            window.location.href = 'dana://';
+            setTimeout(function() {
+                // Fallback ke Play Store jika aplikasi tidak terinstall
+                window.location.href = 'https://play.google.com/store/apps/details?id=com.dana';
+            }, 500);
+        }
+        
+        function openGopay() {
+            // Skema deep link untuk aplikasi GoPay
+            window.location.href = 'gopay://';
+            setTimeout(function() {
+                // Fallback ke Play Store jika aplikasi tidak terinstall
+                window.location.href = 'https://play.google.com/store/apps/details?id=com.gojek.app';
+            }, 500);
+        }
+        
+        function openOvo() {
+            // Skema deep link untuk aplikasi OVO
+            window.location.href = 'ovo://';
+            setTimeout(function() {
+                // Fallback ke Play Store jika aplikasi tidak terinstall
+                window.location.href = 'https://play.google.com/store/apps/details?id=id.ovo';
+            }, 500);
+        }
+        
+        // Fungsi untuk menyalin teks ke clipboard
+        document.querySelectorAll('.payment-details p').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'Tersalin!';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
